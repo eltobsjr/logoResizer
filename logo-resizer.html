@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Resizer - Redimensione seu logo para 21+ plataformas</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #e2e8f0;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .upload-area {
+      border: 2px dashed rgba(6, 182, 212, 0.3);
+      border-radius: 12px;
+      padding: 60px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 40px;
+      background: rgba(6, 182, 212, 0.02);
+    }
+
+    .upload-area:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .upload-area.dragover {
+      border-color: #06b6d4;
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .upload-text h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #f1f5f9;
+    }
+
+    .upload-text p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .preview-section {
+      display: none;
+    }
+
+    .preview-section.active {
+      display: block;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .preview-header h2 {
+      font-size: 20px;
+      color: #f1f5f9;
+    }
+
+    .btn-back {
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(148, 163, 184, 0.2);
+      color: #f1f5f9;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .original-preview {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 8px;
+      padding: 20px;
+      height: fit-content;
+    }
+
+    .original-preview h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .preview-box {
+      aspect-ratio: 1;
+      background-image: linear-gradient(45deg, #374151 25%, transparent 25%, transparent 75%, #374151 75%, #374151),
+                        linear-gradient(45deg, #374151 25%, transparent 25%, transparent 75%, #374151 75%, #374151);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .preview-box img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 4px;
+    }
+
+    .platforms {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .platform {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 8px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .platform:hover {
+      border-color: rgba(6, 182, 212, 0.3);
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    .platform-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .platform-icon {
+      font-size: 24px;
+    }
+
+    .platform-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 2px;
+    }
+
+    .platform-info .count {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 12px;
+    }
+
+    .size-item {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .size-item:hover {
+      border-color: rgba(6, 182, 212, 0.3);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .size-preview {
+      aspect-ratio: 1;
+      background-image: linear-gradient(45deg, #374151 25%, transparent 25%, transparent 75%, #374151 75%, #374151),
+                        linear-gradient(45deg, #374151 25%, transparent 25%, transparent 75%, #374151 75%, #374151);
+      background-size: 12px 12px;
+      background-position: 0 0, 6px 6px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .size-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .size-name {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .size-dimensions {
+      font-size: 10px;
+      color: #94a3b8;
+      font-family: monospace;
+    }
+
+    .download-section {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.9));
+      padding: 30px 20px 20px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      border: none;
+      color: white;
+      padding: 14px 40px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-download:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+    }
+
+    .btn-download:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-download span {
+      display: inline;
+    }
+
+    .btn-download-small {
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #06b6d4;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      margin-left: auto;
+    }
+
+    .btn-download-small:hover {
+      background: rgba(6, 182, 212, 0.3);
+      border-color: rgba(6, 182, 212, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .btn-download-small:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .name-input-container {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .name-input-container label {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .name-input-field {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: monospace;
+      transition: all 0.3s ease;
+    }
+
+    .name-input-field:focus {
+      outline: none;
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .name-input-field::placeholder {
+      color: #64748b;
+    }
+
+    .custom-dimensions-container {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .custom-dimensions-container > label {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .custom-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .custom-dimension-input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: monospace;
+      transition: all 0.3s ease;
+    }
+
+    .custom-dimension-input:focus {
+      outline: none;
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .custom-dimension-input::placeholder {
+      color: #64748b;
+    }
+
+    .dimension-separator {
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .btn-add-custom {
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #06b6d4;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .btn-add-custom:hover {
+      background: rgba(6, 182, 212, 0.3);
+      border-color: rgba(6, 182, 212, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .custom-preview-wrapper {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .custom-preview-box {
+      background-image: linear-gradient(45deg, #374151 25%, transparent 25%, transparent 75%, #374151 75%, #374151),
+                        linear-gradient(45deg, #374151 25%, transparent 25%, transparent 75%, #374151 75%, #374151);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 100px;
+      min-height: 100px;
+      flex-shrink: 0;
+    }
+
+    .custom-preview-box img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 4px;
+    }
+
+    .custom-dimensions-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-dimension-item {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .custom-dimension-item:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .custom-dimension-item-name {
+      font-size: 13px;
+      color: #cbd5e1;
+      font-family: monospace;
+      font-weight: 600;
+    }
+
+    .custom-dimension-item-remove {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .custom-dimension-item-remove:hover {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .upload-area {
+        padding: 40px 20px;
+      }
+
+      .upload-icon {
+        font-size: 36px;
+      }
+
+      .sizes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>🎨 Logo Resizer</h1>
+      <p class="subtitle">Redimensione seu logo para 21+ plataformas</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Upload Section -->
+      <div id="uploadSection" class="upload-area" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-icon">📤</div>
+        <div class="upload-text">
+          <h2>Carregue seu logo</h2>
+          <p>Arraste ou clique para selecionar</p>
+          <p style="margin-top: 4px; font-size: 12px;">PNG, JPG, GIF • Até 10MB</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)">
+      </div>
+
+      <!-- Preview Section -->
+      <div id="previewSection" class="preview-section">
+        <div class="preview-header">
+          <h2>Processando seu logo...</h2>
+          <button class="btn-back" onclick="resetApp()">← Novo logo</button>
+        </div>
+
+        <div class="name-input-container">
+          <label for="logoName">Nome do logo (para os arquivos)</label>
+          <input type="text" id="logoName" class="name-input-field" placeholder="ex: myapp, meulogo, app..." value="">
+        </div>
+
+        <div class="custom-dimensions-container">
+          <label>Adicionar dimensões customizadas</label>
+          <div class="custom-input-row">
+            <input type="number" id="customWidth" class="custom-dimension-input" placeholder="Largura" min="1" value="512" oninput="updateCustomPreview()">
+            <span class="dimension-separator">×</span>
+            <input type="number" id="customHeight" class="custom-dimension-input" placeholder="Altura" min="1" value="512" oninput="updateCustomPreview()">
+            <button class="btn-add-custom" onclick="addCustomDimension()">+ Adicionar</button>
+          </div>
+          <div class="custom-preview-wrapper">
+            <div class="custom-preview-box" id="customPreviewBox" style="display: none;">
+              <img id="customPreviewImg" src="" alt="Preview">
+            </div>
+            <div class="custom-dimensions-list" id="customDimensionsList"></div>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <!-- Original Preview -->
+          <div class="original-preview">
+            <h3>Original</h3>
+            <div class="preview-box">
+              <img id="originalPreview" src="" alt="Original">
+            </div>
+          </div>
+
+          <!-- Platforms -->
+          <div class="platforms" id="platformsList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="download-section" id="downloadSection" style="display: none;">
+    <button class="btn-download" id="downloadBtn" onclick="downloadAllLogos()" disabled>
+      <span>⬇️</span>
+      <span id="downloadText">Baixar todos os assets</span>
+    </button>
+  </div>
+
+  <footer>
+    Processamento 100% no navegador • Nenhum arquivo é enviado para servidores
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    const logoFormats = [
+      {
+        category: 'Web Standard',
+        icon: '🌐',
+        sizes: [
+          { name: 'Favicon', width: 32, height: 32 },
+          { name: 'Favicon HD', width: 64, height: 64 },
+          { name: 'Open Graph', width: 1200, height: 630 },
+          { name: 'Apple Touch', width: 180, height: 180 },
+          { name: 'Twitter Card', width: 1200, height: 675 },
+        ]
+      },
+      {
+        category: 'Next.js / Nuxt',
+        icon: '⚛️',
+        sizes: [
+          { name: 'Logo', width: 256, height: 256 },
+          { name: 'Hero', width: 1200, height: 630 },
+          { name: 'Favicon', width: 32, height: 32 },
+        ]
+      },
+      {
+        category: 'iOS (React Native)',
+        icon: '🍎',
+        sizes: [
+          { name: 'App Icon', width: 180, height: 180 },
+          { name: 'App Store', width: 1024, height: 1024 },
+          { name: 'Spotlight', width: 120, height: 120 },
+        ]
+      },
+      {
+        category: 'Android (React Native)',
+        icon: '🤖',
+        sizes: [
+          { name: 'mdpi', width: 48, height: 48 },
+          { name: 'hdpi', width: 72, height: 72 },
+          { name: 'xhdpi', width: 96, height: 96 },
+          { name: 'xxhdpi', width: 144, height: 144 },
+          { name: 'xxxhdpi', width: 192, height: 192 },
+          { name: 'Google Play', width: 512, height: 512 },
+        ]
+      },
+      {
+        category: 'Flutter',
+        icon: '🐦',
+        sizes: [
+          { name: 'Android', width: 192, height: 192 },
+          { name: 'iOS', width: 180, height: 180 },
+          { name: 'Adaptive', width: 108, height: 108 },
+        ]
+      },
+      {
+        category: 'PWA',
+        icon: '⚡',
+        sizes: [
+          { name: '192x192', width: 192, height: 192 },
+          { name: '512x512', width: 512, height: 512 },
+        ]
+      },
+      {
+        category: 'Electron',
+        icon: '💻',
+        sizes: [
+          { name: '256x256', width: 256, height: 256 },
+          { name: '512x512', width: 512, height: 512 },
+          { name: 'Taskbar', width: 32, height: 32 },
+        ]
+      },
+      {
+        category: 'Extensions',
+        icon: '🧩',
+        sizes: [
+          { name: 'Chrome', width: 128, height: 128 },
+          { name: 'Firefox', width: 96, height: 96 },
+          { name: 'VS Code', width: 128, height: 128 },
+        ]
+      },
+      {
+        category: 'Bots & Apps',
+        icon: '🤖',
+        sizes: [
+          { name: 'Telegram', width: 640, height: 640 },
+          { name: 'Discord', width: 512, height: 512 },
+          { name: 'Slack', width: 512, height: 512 },
+        ]
+      },
+    ];
+
+    let imageData = null;
+    let customDimensions = [];
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('uploadSection').classList.add('dragover');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('uploadSection').classList.remove('dragover');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('uploadSection').classList.remove('dragover');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        processFile(files[0]);
+      }
+    }
+
+    function handleFileSelect(e) {
+      const files = e.target.files;
+      if (files.length > 0) {
+        processFile(files[0]);
+      }
+    }
+
+    function processFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        imageData = e.target.result;
+        document.getElementById('originalPreview').src = imageData;
+        showPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showPreview() {
+      document.getElementById('uploadSection').style.display = 'none';
+      document.getElementById('previewSection').classList.add('active');
+      document.getElementById('downloadSection').style.display = 'flex';
+      document.getElementById('downloadBtn').disabled = false;
+      
+      renderPlatforms();
+    }
+
+    function updateCustomPreview() {
+      const width = parseInt(document.getElementById('customWidth').value);
+      const height = parseInt(document.getElementById('customHeight').value);
+
+      if (width > 0 && height > 0) {
+        const previewBox = document.getElementById('customPreviewBox');
+        const previewImg = document.getElementById('customPreviewImg');
+        previewImg.src = imageData;
+        previewBox.style.display = 'flex';
+        previewBox.style.aspectRatio = `${width}/${height}`;
+      }
+    }
+
+    function addCustomDimension() {
+      const width = parseInt(document.getElementById('customWidth').value);
+      const height = parseInt(document.getElementById('customHeight').value);
+
+      if (width > 0 && height > 0) {
+        const id = Date.now();
+        customDimensions.push({ id, width, height });
+        
+        document.getElementById('customWidth').value = '';
+        document.getElementById('customHeight').value = '';
+        document.getElementById('customPreviewBox').style.display = 'none';
+        
+        renderCustomDimensions();
+      }
+    }
+
+    function removeCustomDimension(id) {
+      customDimensions = customDimensions.filter(d => d.id !== id);
+      renderCustomDimensions();
+    }
+
+    function renderCustomDimensions() {
+      const list = document.getElementById('customDimensionsList');
+      list.innerHTML = '';
+
+      customDimensions.forEach(dim => {
+        const item = document.createElement('div');
+        item.className = 'custom-dimension-item';
+        item.innerHTML = `
+          <span class="custom-dimension-item-name">${dim.width}×${dim.height}</span>
+          <button class="custom-dimension-item-remove" onclick="removeCustomDimension(${dim.id})">✕ Remover</button>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function renderPlatforms() {
+      const list = document.getElementById('platformsList');
+      list.innerHTML = '';
+
+      logoFormats.forEach((format, formatIdx) => {
+        const platformDiv = document.createElement('div');
+        platformDiv.className = 'platform';
+        
+        let sizesHTML = '<div class="sizes-grid">';
+        format.sizes.forEach(size => {
+          sizesHTML += `
+            <div class="size-item">
+              <div class="size-preview">
+                <img src="${imageData}" alt="${size.name}" style="object-fit: contain;">
+              </div>
+              <div class="size-name">${size.name}</div>
+              <div class="size-dimensions">${size.width}×${size.height}</div>
+            </div>
+          `;
+        });
+        sizesHTML += '</div>';
+
+        platformDiv.innerHTML = `
+          <div class="platform-header">
+            <div class="platform-icon">${format.icon}</div>
+            <div class="platform-info">
+              <h3>${format.category}</h3>
+              <div class="count">${format.sizes.length} tamanhos</div>
+            </div>
+            <button class="btn-download-small" onclick="downloadByFramework(${formatIdx})">⬇️</button>
+          </div>
+          ${sizesHTML}
+        `;
+        
+        list.appendChild(platformDiv);
+      });
+
+      // Adicionar seção de customizados se houver
+      if (customDimensions.length > 0) {
+        const customDiv = document.createElement('div');
+        customDiv.className = 'platform';
+        
+        let customSizesHTML = '<div class="sizes-grid">';
+        customDimensions.forEach(dim => {
+          customSizesHTML += `
+            <div class="size-item">
+              <div class="size-preview">
+                <img src="${imageData}" alt="Custom" style="object-fit: contain;">
+              </div>
+              <div class="size-name">Custom</div>
+              <div class="size-dimensions">${dim.width}×${dim.height}</div>
+            </div>
+          `;
+        });
+        customSizesHTML += '</div>';
+
+        customDiv.innerHTML = `
+          <div class="platform-header">
+            <div class="platform-icon">⚙️</div>
+            <div class="platform-info">
+              <h3>Customizados</h3>
+              <div class="count">${customDimensions.length} tamanhos</div>
+            </div>
+            <button class="btn-download-small" onclick="downloadCustomDimensions()">⬇️</button>
+          </div>
+          ${customSizesHTML}
+        `;
+        
+        list.appendChild(customDiv);
+      }
+    }
+
+    function detectBackgroundColor(imageData) {
+      const data = imageData.data;
+      const corners = [
+        { x: 0, y: 0 },
+        { x: imageData.width - 1, y: 0 },
+        { x: 0, y: imageData.height - 1 },
+        { x: imageData.width - 1, y: imageData.height - 1 }
+      ];
+
+      const colorCounts = {};
+      
+      corners.forEach(({ x, y }) => {
+        const idx = (y * imageData.width + x) * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        const key = `${r},${g},${b}`;
+        colorCounts[key] = (colorCounts[key] || 0) + 1;
+      });
+
+      const mostCommon = Object.keys(colorCounts).reduce((a, b) => 
+        colorCounts[a] > colorCounts[b] ? a : b
+      );
+
+      return mostCommon.split(',').map(Number);
+    }
+
+    function colorDistance(c1, c2, tolerance = 30) {
+      const dr = c1[0] - c2[0];
+      const dg = c1[1] - c2[1];
+      const db = c1[2] - c2[2];
+      return Math.sqrt(dr * dr + dg * dg + db * db) < tolerance;
+    }
+
+    function removeBackgroundFromImageData(imgData) {
+      const data = imgData.data;
+      const bgColor = detectBackgroundColor(imgData);
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+
+        if (colorDistance([r, g, b], bgColor)) {
+          data[i + 3] = 0;
+        } else {
+          data[i + 3] = 255;
+        }
+      }
+
+      return imgData;
+    }
+
+    function resizeImage(canvas, width, height) {
+      return new Promise((resolve) => {
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+          canvas.width = width;
+          canvas.height = height;
+          
+          let sourceWidth = img.width;
+          let sourceHeight = img.height;
+          let sourceX = 0;
+          let sourceY = 0;
+
+          const ratio = Math.max(width / sourceWidth, height / sourceHeight);
+          sourceWidth = width / ratio;
+          sourceHeight = height / ratio;
+          sourceX = (img.width - sourceWidth) / 2;
+          sourceY = (img.height - sourceHeight) / 2;
+
+          ctx.clearRect(0, 0, width, height);
+          ctx.drawImage(img, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, width, height);
+          
+          const imgData = ctx.getImageData(0, 0, width, height);
+          removeBackgroundFromImageData(imgData);
+          ctx.putImageData(imgData, 0, 0);
+          
+          canvas.toBlob(resolve, 'image/png');
+        };
+        img.src = imageData;
+      });
+    }
+
+    async function downloadAllLogos() {
+      const btn = document.getElementById('downloadBtn');
+      const text = document.getElementById('downloadText');
+      const logoName = document.getElementById('logoName').value.trim() || 'logo';
+      const cleanName = logoName.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase();
+      
+      btn.disabled = true;
+      text.textContent = 'Criando ZIP...';
+
+      try {
+        const zip = new JSZip();
+        const canvas = document.createElement('canvas');
+
+        // Adicionar por framework
+        for (const category of logoFormats) {
+          const folder = zip.folder(category.category.replace(/\s+/g, '-').toLowerCase());
+          
+          for (const size of category.sizes) {
+            const blob = await resizeImage(canvas, size.width, size.height);
+            folder.file(`${cleanName}-${size.width}x${size.height}.png`, blob);
+          }
+        }
+
+        // Adicionar customizados se houver
+        if (customDimensions.length > 0) {
+          const customFolder = zip.folder('customizados');
+          for (const dim of customDimensions) {
+            const blob = await resizeImage(canvas, dim.width, dim.height);
+            customFolder.file(`${cleanName}-${dim.width}x${dim.height}.png`, blob);
+          }
+        }
+
+        // Gerar e baixar ZIP
+        text.textContent = 'Finalizando...';
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(zipBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${cleanName}-logos.zip`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        text.textContent = '✓ ZIP baixado!';
+        setTimeout(() => {
+          text.textContent = 'Baixar todos os assets';
+        }, 3000);
+      } catch (error) {
+        console.error('Erro:', error);
+        text.textContent = 'Erro no processamento';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function downloadByFramework(formatIdx) {
+      const format = logoFormats[formatIdx];
+      const logoName = document.getElementById('logoName').value.trim() || 'logo';
+      const cleanName = logoName.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase();
+      const canvas = document.createElement('canvas');
+
+      try {
+        const zip = new JSZip();
+
+        for (const size of format.sizes) {
+          const blob = await resizeImage(canvas, size.width, size.height);
+          zip.file(`${cleanName}-${size.width}x${size.height}.png`, blob);
+        }
+
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(zipBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${cleanName}-${format.category.replace(/\s+/g, '-').toLowerCase()}.zip`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error('Erro:', error);
+      }
+    }
+
+    async function downloadCustomDimensions() {
+      const logoName = document.getElementById('logoName').value.trim() || 'logo';
+      const cleanName = logoName.replace(/[^a-zA-Z0-9-]/g, '-').toLowerCase();
+      const canvas = document.createElement('canvas');
+
+      try {
+        const zip = new JSZip();
+
+        for (const dim of customDimensions) {
+          const blob = await resizeImage(canvas, dim.width, dim.height);
+          zip.file(`${cleanName}-${dim.width}x${dim.height}.png`, blob);
+        }
+
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(zipBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${cleanName}-customizados.zip`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error('Erro:', error);
+      }
+    }
+
+    function resetApp() {
+      imageData = null;
+      customDimensions = [];
+      document.getElementById('fileInput').value = '';
+      document.getElementById('logoName').value = '';
+      document.getElementById('customWidth').value = '';
+      document.getElementById('customHeight').value = '';
+      document.getElementById('customPreviewBox').style.display = 'none';
+      document.getElementById('uploadSection').style.display = 'block';
+      document.getElementById('previewSection').classList.remove('active');
+      document.getElementById('downloadSection').style.display = 'none';
+      document.getElementById('downloadText').textContent = 'Baixar todos os assets';
+      renderCustomDimensions();
+    }
+  </script>
+</body>
+</html>
